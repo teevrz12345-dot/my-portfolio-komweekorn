@@ -1,0 +1,139 @@
+/* ---------- โทนสีและฟอนต์ ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --main-color: #040404;
+  --accent-color: #000000;
+  --bg-color: #434344;
+  --text-color: #000000;
+  --card-bg: #fff;
+}
+
+/* ---------- โครงพื้นฐาน ---------- */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ---------- ส่วนหัว ---------- */
+header {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+  color: white;
+  animation: fadeDown 1.2s ease;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+/* ---------- เนื้อหาแต่ละส่วน ---------- */
+section {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 30px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s ease forwards;
+}
+
+/* ให้แต่ละ section ค่อย ๆ ปรากฏ */
+section:nth-of-type(2) {
+  animation-delay: 0.3s;
+}
+section:nth-of-type(3) {
+  animation-delay: 0.6s;
+}
+section:nth-of-type(4) {
+  animation-delay: 0.9s;
+}
+
+/* ---------- โปรเจกต์ ---------- */
+.project {
+  background: var(--bg-color);
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- ลิงก์ ---------- */
+a {
+  color: var(--main-color);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+a:hover {
+  color: var(--accent-color);
+}
+
+/* ---------- ส่วนท้าย ---------- */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #222;
+  color: white;
+  font-size: 0.9rem;
+}
+
+/* ---------- เอฟเฟกต์อนิเมชัน ---------- */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- ปรับให้รองรับมือถือ ---------- */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+  }
+  section {
+    margin: 30px 20px;
+    padding: 20px;
+  }
+}
+.profile-pic {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid white;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  animation: fadeDown 1.5s ease;
+}
+.profile-pic:hover {
+  transform: scale(1.05) rotate(1deg);
+  transition: transform 0.3s ease;
+}
